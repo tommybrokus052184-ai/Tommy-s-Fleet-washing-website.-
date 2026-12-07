@@ -68,13 +68,21 @@
     .promotions-heading { margin-bottom: 16px; }
     .promotions-heading h2 { margin: 0 0 5px; }
     .promotions-heading p { color: var(--muted); margin: 0; }
-    .promotion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .promotion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .promotion-box {
       position: relative; display: flex; flex-direction: column; align-items: flex-start;
       min-height: 230px; padding: 22px; border: 1px solid var(--line); border-radius: 14px;
       background: white; box-shadow: 0 10px 28px rgba(16,42,67,.07);
     }
-    .promotion-box:nth-child(2) { background: linear-gradient(145deg, #fff 55%, #eaf7fc); }
+    .promotion-box:nth-child(even) { background: linear-gradient(145deg, #fff 55%, #eaf7fc); }
+    .promotion-box.featured {
+      color: white;
+      background: linear-gradient(135deg, var(--navy), #1677a6);
+      border-color: transparent;
+    }
+    .promotion-box.featured h3 { color: white; }
+    .promotion-box.featured p { color: #e2f2fa; }
+    .promotion-box.featured .promotion-label { background: var(--orange); color: var(--navy); }
     .promotion-label {
       display: inline-block; margin-bottom: 14px; padding: 5px 9px; border-radius: 999px;
       background: var(--sky); color: var(--navy); font-size: 11px; font-weight: 800;
@@ -83,6 +91,7 @@
     .promotion-box h3 { margin: 0 0 9px; color: var(--navy); font-size: 20px; }
     .promotion-box p { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
     .promotion-box button { margin-top: auto; }
+    .promotion-box.featured button { background: white; color: var(--navy); }
     dialog { border: 0; border-radius: 12px; padding: 0; width: min(520px, calc(100% - 32px)); box-shadow: 0 20px 60px rgba(16,42,67,.28); }
     dialog::backdrop { background: rgba(16,42,67,.48); }
     form { padding: 22px; }
@@ -134,10 +143,16 @@
 
     <section class="promotions" aria-labelledby="promotionsTitle">
       <div class="promotions-heading">
-        <h2 id="promotionsTitle">Featured Services</h2>
-        <p>Keep your fleet clean, polished, and ready for the road.</p>
+        <h2 id="promotionsTitle">Featured Services &amp; Offers</h2>
+        <p>Explore fleet washing, detailing, and polishing services for your vehicles.</p>
       </div>
       <div class="promotion-grid">
+        <article class="promotion-box featured">
+          <span class="promotion-label">Fleet programs</span>
+          <h3>Keep Your Fleet Road-Ready</h3>
+          <p>Coordinate regular exterior washes for your trucks and trailers. Add a service request to get your fleet on the schedule.</p>
+          <button type="button" data-service-ad="Exterior Wash">Plan fleet washing</button>
+        </article>
         <article class="promotion-box">
           <span class="promotion-label">Fleet care</span>
           <h3>Exterior Fleet Wash</h3>
