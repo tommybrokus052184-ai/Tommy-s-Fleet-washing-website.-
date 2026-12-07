@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a preliminary vehicle-by-vehicle fleet washing, detailing, and polishing estimate.">
+  <meta name="theme-color" content="#071525">
+  <title>Fleet Estimate Calculator | Tommy's Fleet Washing</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/pricing-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to estimate calculator</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html">Tommy's <span>Fleet Solutions</span></a><a class="back-link" href="../index.html">← Main website</a></div></header>
+  <main id="main" class="container">
+    <section class="intro"><p class="eyebrow">Fleet pricing tool</p><h1>Build a vehicle-by-vehicle estimate.</h1><p>Add every unit, select a service package, and review a preliminary estimate. Rates are editable in <code>js/pricing-data.js</code>.</p><div class="notice" role="note"><strong>Estimate only:</strong> Confirm vehicle condition, requested scope, travel, and final pricing before booking. VIN validation checks format only; it does not decode a VIN.</div></section>
+
+    <section class="panel" aria-labelledby="estimate-details-title">
+      <div class="section-title"><div><p class="eyebrow">Step 1</p><h2 id="estimate-details-title">Estimate details</h2></div></div>
+      <div class="form-grid">
+        <label class="field" for="customer-name">Customer / company<input id="customer-name" autocomplete="organization" maxlength="120" placeholder="Company name"></label>
+        <label class="field" for="estimate-date">Estimate date<input id="estimate-date" type="date"></label>
+        <label class="field" for="package-select">Service package<select id="package-select"></select></label>
+        <label class="field" for="frequency-select">Service frequency<select id="frequency-select"></select></label>
+      </div>
+    </section>
+
+    <section class="panel vehicles-panel" aria-labelledby="vehicles-title">
+      <div class="section-title section-title-row"><div><p class="eyebrow">Step 2</p><h2 id="vehicles-title">Fleet vehicles</h2><p class="muted">Each vehicle has an individual VIN, unit number, style, condition, and optional services.</p></div><button class="button button-secondary no-print" id="add-vehicle" type="button">＋ Add vehicle</button></div>
+      <div id="vehicles-list" class="vehicles-list"></div>
+      <template id="vehicle-template">
+        <article class="vehicle-card">
+          <div class="vehicle-heading"><h3>Vehicle</h3><button class="remove-vehicle no-print" type="button" aria-label="Remove vehicle">Remove</button></div>
+          <div class="form-grid vehicle-fields">
+            <label class="field">VIN <input class="vin-input" name="vin" maxlength="17" minlength="17" pattern="[A-HJ-NPR-Z0-9]{17}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 characters" aria-describedby="vin-help" required><small class="vin-help">17 characters; I, O, and Q are not used. Format check only.</small></label>
+            <label class="field">Unit / asset number<input class="asset-input" name="asset" maxlength="40" placeholder="e.g. Truck 104"></label>
+            <label class="field">Vehicle style<select class="style-select" name="style"></select></label>
+            <label class="field">Condition<select class="condition-select" name="condition"></select></label>
+          </div>
+          <fieldset class="addons"><legend>Optional services for this vehicle</legend><div class="addon-options"></div></fieldset>
+          <p class="vehicle-price" aria-live="polite">Estimated vehicle amount: <strong>$0.00</strong></p>
+        </article>
+      </template>
+    </section>
+
+    <section class="panel fees-panel" aria-labelledby="fees-title">
+      <div class="section-title"><div><p class="eyebrow">Step 3</p><h2 id="fees-title">Fees &amp; tax</h2><p class="muted">Enter any travel or onsite fee for this estimate. Tax is editable.</p></div></div>
+      <div class="form-grid">
+        <label class="field" for="travel-fee">Travel fee ($)<input id="travel-fee" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+        <label class="field" for="onsite-fee">Onsite service fee ($)<input id="onsite-fee" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+        <label class="field" for="tax-rate">Tax rate (%)<input id="tax-rate" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal"></label>
+      </div>
+    </section>
+
+    <section class="estimate panel" aria-labelledby="estimate-total-title" aria-live="polite" aria-atomic="false">
+      <div class="estimate-heading"><div><p class="eyebrow">Estimate summary</p><h2 id="estimate-total-title">Preliminary fleet estimate</h2><p id="estimate-customer" class="muted">Customer: Not specified</p></div><button id="print-estimate" class="button button-light no-print" type="button">Print / Save PDF</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Vehicle / asset</th><th>VIN</th><th>Package &amp; options</th><th class="numeric">Estimate</th></tr></thead><tbody id="estimate-lines"></tbody></table></div>
+      <dl class="totals"><div><dt>Service subtotal</dt><dd id="service-subtotal">$0.00</dd></div><div><dt>Fleet / frequency discounts</dt><dd id="discount-total">−$0.00</dd></div><div><dt>Travel &amp; onsite fees</dt><dd id="fees-total">$0.00</dd></div><div><dt>Tax</dt><dd id="tax-total">$0.00</dd></div><div class="grand-total"><dt>Estimated total</dt><dd id="grand-total">$0.00</dd></div></dl>
+      <p class="disclaimer">This is a preliminary estimate only, not a binding quote. Final cost may change based on vehicle size and condition, contamination, oxidation, access, location, water availability, travel, environmental requirements, and confirmed service scope.</p>
+    </section>
+    <p class="privacy-note">Vehicle details are used only in this page's estimate. This static calculator does not send or store submitted information.</p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>Tommy's Fleet Washing · Detailing · Metal Polishing</span><a href="mailto:tommybrokus052184@gmail.com">tommybrokus052184@gmail.com</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  --navy-950: #04101d;
+  --navy-900: #071525;
+  --navy-800: #0c2239;
+  --blue-700: #0756a3;
+  --blue-600: #0b66c3;
+  --blue-500: #1580df;
+  --blue-300: #7dd3fc;
+  --slate-900: #172033;
+  --slate-700: #475569;
+  --slate-500: #64748b;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --white: #fff;
+  --success: #147d52;
+  --danger: #b42318;
+  --radius-sm: .5rem;
+  --radius-md: .85rem;
+  --radius-lg: 1.25rem;
+  --shadow-sm: 0 3px 12px rgba(2,12,27,.08);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; color: var(--slate-900); background: var(--slate-100); line-height: 1.6; }
+button,input,select { font: inherit; }
+a { color: var(--blue-700); }
+:focus-visible { outline: 3px solid var(--blue-300); outline-offset: 3px; }
+.container { width: min(calc(100% - 2rem),1180px); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 20; top: -5rem; left: 1rem; padding: .7rem 1rem; border-radius: .4rem; color: #fff; background: var(--navy-950); }
+.skip-link:focus { top: 1rem; }
+.site-header { color: #fff; background: var(--navy-900); box-shadow: 0 4px 18px #04101d22; }
+.header-inner,.footer-inner { display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { color: #fff; font-size: 1.15rem; font-weight: 900; text-decoration: none; }.brand span { color: var(--blue-300); }
+.back-link { color: var(--slate-200); font-size: .88rem; font-weight: 700; text-decoration: none; }
+main { padding-block: 2rem 4rem; }
+.intro { max-width: 850px; margin: 0 auto 1.5rem; }.intro h1 { margin: .2rem 0 .7rem; color: var(--navy-900); font-size: clamp(2rem,5vw,3.4rem); line-height: 1.08; letter-spacing: -.04em; }.intro>p:not(.eyebrow) { color: var(--slate-700); }
+.eyebrow { margin: 0 0 .35rem; color: var(--blue-700); font-size: .73rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+.notice { margin-top: 1.2rem; padding: .9rem 1rem; border-left: 4px solid var(--blue-600); border-radius: .35rem; color: var(--navy-900); background: #e0f2fe; font-size: .9rem; }
+.panel { margin: 1rem 0; padding: clamp(1rem,3vw,1.6rem); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-sm); }
+.section-title { margin-bottom: 1.1rem; }.section-title h2,.estimate h2 { margin: 0; color: var(--navy-900); font-size: 1.45rem; }.section-title p.muted { margin: .3rem 0 0; }.section-title-row,.estimate-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.muted,.vin-help { color: var(--slate-500); }.muted { font-size: .9rem; }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }.field { display: grid; align-content: start; gap: .38rem; color: var(--navy-900); font-size: .83rem; font-weight: 750; }
+.field input,.field select { width: 100%; min-height: 44px; padding: .6rem .7rem; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); color: var(--slate-900); background: #fff; }.field input:focus,.field select:focus { border-color: var(--blue-600); }.field input:invalid:not(:placeholder-shown) { border-color: var(--danger); }.field small { font-size: .7rem; font-weight: 500; }
+.button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; padding: .6rem .95rem; border: 0; border-radius: var(--radius-sm); font-weight: 800; text-decoration: none; cursor: pointer; }.button-secondary { color: var(--blue-700); background: #eaf4ff; }.button-light { color: var(--navy-900); background: #fff; }
+.vehicles-list { display: grid; gap: 1rem; }.vehicle-card { padding: 1rem; border: 1px solid var(--slate-200); border-radius: var(--radius-md); background: #fbfdff; }.vehicle-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }.vehicle-heading h3 { margin: 0; color: var(--navy-900); font-size: 1rem; }.remove-vehicle { padding: .35rem .55rem; border: 0; color: var(--danger); background: transparent; font-size: .8rem; font-weight: 750; cursor: pointer; }.vehicle-fields { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.addons { margin: 1rem 0 0; padding: .8rem; border: 1px solid var(--slate-200); border-radius: var(--radius-sm); }.addons legend { padding-inline: .35rem; color: var(--navy-900); font-size: .82rem; font-weight: 800; }.addon-options { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .55rem; }.addon-option { display: flex; align-items: flex-start; gap: .45rem; color: var(--slate-700); font-size: .76rem; }.addon-option input { margin-top: .22rem; accent-color: var(--blue-600); }.vehicle-price { margin: .8rem 0 0; color: var(--slate-700); font-size: .84rem; }.vehicle-price strong { color: var(--navy-900); }
+.estimate { background: var(--navy-900); color: #fff; }.estimate h2 { color: #fff; }.estimate .eyebrow { color: var(--blue-300); }.estimate-heading { margin-bottom: 1.2rem; }.estimate-heading .muted { color: var(--slate-300); }.table-wrap { overflow-x: auto; }.estimate table { width: 100%; border-collapse: collapse; font-size: .82rem; }.estimate th,.estimate td { padding: .65rem .55rem; border-bottom: 1px solid #ffffff24; text-align: left; vertical-align: top; }.estimate th { color: var(--blue-300); font-size: .72rem; text-transform: uppercase; }.estimate .numeric { text-align: right; white-space: nowrap; }.totals { display: grid; max-width: 440px; gap: .35rem; margin: 1rem 0 0 auto; }.totals>div { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }.totals dt { color: var(--slate-300); }.totals dd { margin: 0; font-weight: 750; text-align: right; }.totals .grand-total { margin-top: .4rem; padding-top: .75rem; border-top: 1px solid #ffffff40; font-size: 1.15rem; }.grand-total dd { color: var(--blue-300); font-size: 1.5rem; }.disclaimer { margin: 1.2rem 0 0; color: var(--slate-300); font-size: .75rem; }.privacy-note { color: var(--slate-500); font-size: .77rem; text-align: center; }.site-footer { color: var(--slate-300); background: var(--navy-950); }.footer-inner { min-height: 64px; font-size: .78rem; }.footer-inner a { color: var(--blue-300); }
+@media (max-width: 850px) { .vehicle-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }.addon-options { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 560px) { .container { width: min(calc(100% - 1.25rem),1180px); }.header-inner { min-height: 62px; }.brand { font-size: .98rem; }.back-link { font-size: .75rem; }.section-title-row,.estimate-heading { align-items: flex-start; flex-direction: column; }.section-title-row .button { width: 100%; }.form-grid,.vehicle-fields { grid-template-columns: 1fr; }.addon-options { grid-template-columns: 1fr 1fr; }.vehicle-card { padding: .75rem; }.estimate table { min-width: 560px; }.footer-inner { align-items: flex-start; justify-content: center; flex-direction: column; gap: .1rem; padding-block: .75rem; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+@media print { @page { margin: 14mm; }.no-print,.site-header,.site-footer,.intro,.fees-panel,.vehicles-panel,.panel:not(.estimate) { display: none !important; } body { min-width: 0; color: #111; background: #fff; }.container { width: 100%; }.estimate { padding: 0; border: 0; color: #111; background: #fff; box-shadow: none; }.estimate h2,.totals dd { color: #111; }.estimate .eyebrow,.estimate th,.grand-total dd { color: #0756a3; }.estimate th,.estimate td,.totals .grand-total { border-color: #bbb; }.estimate td,.totals dt,.disclaimer,.estimate-heading .muted { color: #333; }.estimate-heading { display: block; }.estimate { print-color-adjust: economy; } }
