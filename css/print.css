@@ -1,0 +1,23 @@
+@page { margin: 16mm; size: auto; }
+:root { color-scheme: light; scroll-behavior: auto; }
+body { color: #172a35; background: #fff; font-size: 10pt; }
+.site-header { position: static; border-bottom: 1px solid #aeb9b8; background: #fff; }
+.header-inner { min-height: auto; padding-block: 10px; }
+.primary-nav,.menu-toggle,.skip-link,.hero-actions,.hero-badge,.hero-caption,.trust-strip,.card-link,.about-stamp,.estimate-cta,.contact-form,.back-top { display: none !important; }
+.brand img { width: 150px; }
+.hero { color: #fff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.hero-grid { min-height: 0; grid-template-columns: 1fr .8fr; padding-block: 25px; }
+.hero-art { min-height: 210px; }
+.hero-copy .service-area { margin-top: 15px; }
+.section,.about-section,.estimate-section,.contact-section { padding-block: 25px; break-inside: avoid; }
+.section-heading { margin-bottom: 15px; }
+.service-grid { gap: 10px; }
+.service-card { min-height: 0; padding: 14px; box-shadow: none; break-inside: avoid; }
+.service-card > p:not(.card-index) { min-height: 0; }
+.about-grid,.estimate-layout,.contact-grid { gap: 20px; }
+.about-art { min-height: 220px; }
+.calculator-card { padding: 16px; box-shadow: none; }
+.site-footer { padding-block: 12px; }
+.footer-inner { display: block; }
+.footer-inner > small { display: block; margin-top: 8px; }
+a { text-decoration: none; }
