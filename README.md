@@ -10,7 +10,7 @@ Tommy-s-Fleet-washing-website.-/
 ├── LICENSE
 ├── README.md
 ├── index.html                 # Root public marketing website
-├── package.json               # Playwright browser QA test command
+├── package.json               # Local server and browser QA scripts
 ├── assets/
 │   └── logo-placeholder.svg
 ├── css/
@@ -37,10 +37,10 @@ Tommy-s-Fleet-washing-website.-/
 Install Node.js, then run this command from the repository root:
 
 ```bash
-npx --yes serve .
+npm run dev
 ```
 
-Open the local address displayed in the terminal.
+Open the local address displayed in the terminal. You can also use `npm start`.
 
 ### Option 3: Use Python's local server
 
@@ -84,72 +84,25 @@ Published site: [Tommy's Fleet Washing](https://tommybrokus052184-ai.github.io/T
 
 ## Pricing Configuration
 
-Pricing is controlled in `js/pricing-calculator.js`. Edit the `PRICING` object to change:
+Pricing is controlled in `js/pricing-calculator.js`. Edit the `PRICING` object to change tractor wash, trailer wash, detailing, metal-polishing, vehicle-condition multiplier, recurring-service discount, and fleet-volume discount assumptions.
 
-- Tractor wash prices
-- Trailer wash prices
-- Detailing prices
-- Metal-polishing prices
-- Vehicle-condition multipliers
-- Recurring-service discounts
-- Fleet-volume discounts
-
-Example configuration:
-
-```js
-const PRICING = {
-  services: {
-    tractor: { label: "Tractor wash", base: { standard: 75, large: 95, heavy: 125 } },
-    trailer: { label: "Trailer wash", base: { standard: 65, large: 85, heavy: 110 } },
-    detailing: { label: "Vehicle detailing", base: { standard: 180, large: 240, heavy: 320 } },
-    polishing: { label: "Metal polishing", base: { standard: 250, large: 375, heavy: 525 } }
-  },
-  conditionMultipliers: { light: 1, average: 1.2, heavy: 1.5 },
-  recurringDiscount: 0.1,
-  fleetVolumeDiscounts: [
-    { minimum: 10, rate: 0.15 },
-    { minimum: 5, rate: 0.1 }
-  ]
-};
-```
-
-These rates are example placeholders, not approved business rates. All displayed calculator amounts are estimates. Confirm final prices after inspecting the vehicles and reviewing service requirements.
+All configured rates are example placeholders, not approved business rates. Calculator amounts are estimates. Confirm final prices after inspecting the vehicles and reviewing service requirements.
 
 ## Estimate Form
 
-The starter estimate form opens the customer's email application through a `mailto:` workflow. It does not collect or store customer information on a server.
+The estimate form opens the customer's email application through a `mailto:` workflow. It does not collect or store customer information on a server. The public contact email is configured in `js/main.js` as `tommybrokus052184@gmail.com`.
 
-Before production use, update `BUSINESS_EMAIL` in `js/main.js`. The form can later be connected to:
-
-- A secure server-side form processor
-- A customer relationship management system
-- Microsoft Forms
-- Power Automate
-- A scheduling or estimating platform
-
-Do not publish private credentials, API keys, payment information, or customer records in this repository.
+Before production use, consider connecting the form to a secure server-side form processor, CRM, Microsoft Forms, Power Automate, or scheduling/estimating platform. Do not publish private credentials, API keys, payment information, or customer records in this repository.
 
 ## Replacing the Logo
 
-Replace `assets/logo-placeholder.svg` with the final business logo. If the replacement file has a different name, update the logo path in `index.html` (including the favicon path if needed).
+Replace `assets/logo-placeholder.svg` with the final business logo. If the replacement file has a different name, update the logo and favicon paths in the HTML pages (`index.html`, `fleet-washing.html`, `vehicle-detailing.html`, `metal-polishing.html`, `about.html`, and `contact.html`).
 
 Recommended formats:
 
 - SVG for crisp scaling
 - Transparent PNG
 - WebP
-
-## Testing
-
-The repository includes Playwright browser checks for the existing schedule demo and the public root website. Run them with:
-
-```bash
-npm ci
-npx playwright install --with-deps chromium
-npm test
-```
-
-The Browser QA GitHub Actions workflow runs tests on pushes and pull requests.
 
 ## Customization Checklist
 
@@ -159,7 +112,7 @@ Before publishing:
 - [ ] Confirm all package prices and calculator assumptions
 - [ ] Verify service descriptions
 - [ ] Confirm service-area wording
-- [ ] Add the business email address
+- [x] Add business email address (`tommybrokus052184@gmail.com`)
 - [ ] Add business operating hours
 - [ ] Add insurance and licensing information when applicable
 - [ ] Add real before-and-after photos
@@ -176,18 +129,7 @@ This starter includes semantic HTML, visible keyboard-focus indicators, labeled 
 
 ## Security
 
-Never commit any of the following to a public repository:
-
-- Passwords
-- Payment account numbers
-- Customer information
-- Private invoices
-- ACH or banking instructions
-- API keys
-- Access tokens
-- Private service agreements
-
-Use repository secrets and a secure backend when integrations are added.
+Never commit passwords, payment account numbers, customer information, private invoices, ACH or banking instructions, API keys, access tokens, or private service agreements. Use repository secrets and a secure backend when integrations are added.
 
 ## Pricing Disclaimer
 
