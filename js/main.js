@@ -3,6 +3,25 @@ const BUSINESS_EMAIL = "your-business-email@example.com";
 
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
+const isHomePage = window.location.pathname.endsWith("/") || window.location.pathname.endsWith("/index.html");
+
+if (navigation) {
+  const servicesHref = isHomePage ? "#services" : "index.html#services";
+  navigation.innerHTML = `
+    <a href="index.html"${isHomePage ? ' aria-current="page"' : ""}>Home</a>
+    <div class="nav-dropdown">
+      <a class="nav-dropdown-trigger" href="${servicesHref}">Services <span aria-hidden="true">⌄</span></a>
+      <div class="nav-dropdown-menu" aria-label="Service categories">
+        <a href="fleet-washing.html">Fleet washing</a>
+        <a href="vehicle-detailing.html">Vehicle detailing</a>
+        <a href="metal-polishing.html">Metal polishing</a>
+      </div>
+    </div>
+    <a href="about.html">About</a>
+    <a href="${isHomePage ? "#estimate" : "index.html#estimate"}">Estimate</a>
+    <a class="nav-cta" href="contact.html">Contact us</a>`;
+}
+
 if (menuButton && navigation) {
   menuButton.addEventListener("click", () => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
