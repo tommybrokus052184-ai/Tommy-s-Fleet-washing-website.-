@@ -42,3 +42,4 @@ The site is deployed to GitHub Pages from `app/` when changes are pushed to `mai
 ## Contact
 
 For service inquiries, use the contact details on the live website or the quote request form.
+Vehicle pricing rules, inputs outputs and integration with
