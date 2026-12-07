@@ -8,26 +8,50 @@ const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
 const mapping = JSON.parse(fs.readFileSync(path.join(root, "config/dataverse-mapping.json"), "utf8"));
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const contentTypes = {
+  ".css": "text/css; charset=utf-8",
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8"
+};
 
 async function startServer() {
-  const routes = new Map([
-    ["/app/index.html", ["app/index.html", "text/html; charset=utf-8"]],
-    ["/config/dataverse-mapping.json", ["config/dataverse-mapping.json", "application/json; charset=utf-8"]]
-  ]);
   const server = http.createServer((request, response) => {
-    if (request.method !== "GET") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
       response.writeHead(405).end();
       return;
     }
 
-    const route = routes.get(new URL(request.url, "http://127.0.0.1").pathname);
-    if (!route) {
+    let pathname;
+    try {
+      pathname = decodeURIComponent(new URL(request.url, "http://127.0.0.1").pathname);
+    } catch {
+      response.writeHead(400).end();
+      return;
+    }
+
+    const relativePath = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+    const filePath = path.resolve(root, relativePath);
+    if (filePath !== root && !filePath.startsWith(`${root}${path.sep}`)) {
+      response.writeHead(403).end();
+      return;
+    }
+
+    let contents;
+    try {
+      contents = fs.readFileSync(filePath);
+    } catch {
       response.writeHead(404).end();
       return;
     }
 
-    response.writeHead(200, { "Content-Type": route[1] });
-    response.end(fs.readFileSync(path.join(root, route[0])));
+    response.writeHead(200, {
+      "Content-Type": contentTypes[path.extname(filePath).toLowerCase()] || "application/octet-stream",
+      "X-Content-Type-Options": "nosniff"
+    });
+    response.end(request.method === "HEAD" ? undefined : contents);
   });
 
   await new Promise((resolve, reject) => {
@@ -37,11 +61,27 @@ async function startServer() {
 
   const { port } = server.address();
   return {
-    url: `http://127.0.0.1:${port}/app/index.html`,
+    url: `http://127.0.0.1:${port}/`,
     close: () => new Promise((resolve, reject) => {
       server.close(error => error ? reject(error) : resolve());
     })
   };
+}
+
+async function launchBrowser() {
+  return chromium.launch({ headless: true });
+}
+
+function listenForBrowserErrors(page) {
+  const errors = [];
+  page.on("console", message => {
+    if (message.type() === "error") errors.push(`console: ${message.text()}`);
+  });
+  page.on("pageerror", error => errors.push(`page: ${error.message}`));
+  page.on("response", response => {
+    if (response.status() >= 400) errors.push(`http ${response.status()}: ${response.url()}`);
+  });
+  return errors;
 }
 
 test("browser CRUD and Dataverse mapping work on desktop and mobile", async () => {
@@ -52,7 +92,7 @@ test("browser CRUD and Dataverse mapping work on desktop and mobile", async () =
   const server = await startServer();
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await launchBrowser();
     for (const viewport of [
       { name: "desktop", width: 1280, height: 800, columns: 2 },
       { name: "mobile", width: 390, height: 844, columns: 1 }
@@ -60,13 +100,9 @@ test("browser CRUD and Dataverse mapping work on desktop and mobile", async () =
       const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
       try {
         const page = await context.newPage();
-        const browserErrors = [];
-        page.on("console", message => {
-          if (message.type() === "error") browserErrors.push(`console: ${message.text()}`);
-        });
-        page.on("pageerror", error => browserErrors.push(`page: ${error.message}`));
+        const browserErrors = listenForBrowserErrors(page);
 
-        await page.goto(server.url);
+        await page.goto(`${server.url}app/index.html`);
         assert.equal(await page.locator("#serviceRows tr").count(), 3);
         const seedIds = await page.locator("#serviceRows button[data-action='edit']")
           .evaluateAll(buttons => buttons.map(button => button.dataset.id));
@@ -163,6 +199,56 @@ test("browser CRUD and Dataverse mapping work on desktop and mobile", async () =
             table.scrollWidth > table.clientWidth && getComputedStyle(table).overflowX === "auto");
           assert(tableScrolls, "mobile schedule should scroll horizontally");
         }
+        assert.deepEqual(browserErrors, [], `${viewport.name} browser errors: ${browserErrors.join("; ")}`);
+      } finally {
+        await context.close();
+      }
+    }
+  } finally {
+    if (browser) await browser.close();
+    await server.close();
+  }
+});
+
+test("public landing page loads and works on desktop and mobile", async () => {
+  const server = await startServer();
+  let browser;
+  try {
+    browser = await launchBrowser();
+    for (const viewport of [
+      { name: "desktop", width: 1280, height: 900 },
+      { name: "mobile", width: 390, height: 844 }
+    ]) {
+      const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+      try {
+        const page = await context.newPage();
+        const browserErrors = listenForBrowserErrors(page);
+        await page.goto(server.url, { waitUntil: "networkidle" });
+
+        assert.match(await page.title(), /Tommy's Fleet Washing/);
+        assert.equal(await page.locator("#services .service-card").count(), 3);
+        assert.equal(await page.locator("#estimate-form").count(), 1);
+        assert.equal(await page.locator("#current-year").textContent(), String(new Date().getFullYear()));
+        assert.equal(await page.locator("#estimate-total").textContent(), "$75.00");
+
+        await page.locator("#calc-quantity").fill("5");
+        assert.equal(await page.locator("#estimate-total").textContent(), "$337.50");
+        await page.locator("#calc-recurring").check();
+        assert.equal(await page.locator("#estimate-total").textContent(), "$303.75");
+
+        if (viewport.name === "mobile") {
+          const menuButton = page.locator(".menu-toggle");
+          assert.equal(await menuButton.getAttribute("aria-expanded"), "false");
+          await menuButton.click();
+          assert.equal(await menuButton.getAttribute("aria-expanded"), "true");
+          await page.locator("#primary-nav a[href='#services']").click();
+          assert.equal(await menuButton.getAttribute("aria-expanded"), "false");
+        }
+
+        await page.locator("#name").fill("QA Visitor");
+        await page.locator("#email").fill("qa@example.com");
+        await page.locator("#estimate-form button[type='submit']").click();
+        assert.match(await page.locator("#form-status").textContent(), /update BUSINESS_EMAIL/i);
         assert.deepEqual(browserErrors, [], `${viewport.name} browser errors: ${browserErrors.join("; ")}`);
       } finally {
         await context.close();
