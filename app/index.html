@@ -290,7 +290,7 @@
         quantityInput.setCustomValidity("Enter a whole number between 1 and 1,000.");
         message.textContent = "Enter a whole number between 1 and 1,000 vehicles to see an estimate.";
         ["unitPrice", "subtotal", "discount", "total"].forEach(id => {
-          document.querySelector(`#${id}`).textContent = id === "discount" ? "—" : "—";
+          document.querySelector(`#${id}`).textContent = "—";
         });
         return;
       }
@@ -418,5 +418,6 @@
     updateEstimate();
     render();
   </script>
+  <script src="./pricing-catalog.js" defer></script>
 </body>
 </html>
