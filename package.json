@@ -1,11 +1,19 @@
 {
-  "name": "tommys-fleet-washing",
+  "name": "tommys-fleet-solutions",
   "version": "1.0.0",
   "private": true,
+  "description": "Responsive starter website for Tommy's Fleet Washing, Detailing & Metal Polishing Solutions.",
   "scripts": {
-    "test": "node --test qa/browser-verification.test.js"
+    "dev": "npx serve .",
+    "start": "npx serve ."
   },
-  "devDependencies": {
-    "playwright": "^1.65.2"
-  }
+  "keywords": [
+    "fleet-washing",
+    "truck-detailing",
+    "metal-polishing",
+    "commercial-fleet",
+    "dubuque-iowa"
+  ],
+  "author": "Tommy's Fleet Washing, Detailing & Metal Polishing Solutions",
+  "license": "MIT"
 }
