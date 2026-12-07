@@ -1,5 +1,5 @@
 // Update this address before publishing. The estimate form opens the visitor's email app.
-const BUSINESS_EMAIL = "your-business-email@example.com";
+const BUSINESS_EMAIL = "tommybrokus052184@gmail.com";
 
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
@@ -57,19 +57,14 @@ if (estimateForm) {
     const subject = `Estimate request — ${service}`;
     const body = [`Name: ${name}`, `Email: ${email}`, `Service: ${service}`, "", "Request details:", message || "(Not provided)"].join("\n");
     const status = document.querySelector("#form-status");
-    if (BUSINESS_EMAIL === "your-business-email@example.com") {
-      status.textContent = "Please update BUSINESS_EMAIL in js/main.js before using the estimate form.";
-      return;
-    }
     status.textContent = "Opening your email application with the estimate request…";
     window.location.href = `mailto:${encodeURIComponent(BUSINESS_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
 
 const emailDisplay = document.querySelector("#business-email-display");
-if (emailDisplay && BUSINESS_EMAIL !== "your-business-email@example.com") {
-  emailDisplay.textContent = BUSINESS_EMAIL;
-  emailDisplay.innerHTML = "";
+if (emailDisplay) {
+  emailDisplay.textContent = "";
   const emailLink = document.createElement("a");
   emailLink.href = `mailto:${BUSINESS_EMAIL}`;
   emailLink.textContent = BUSINESS_EMAIL;
