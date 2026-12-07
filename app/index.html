@@ -51,7 +51,7 @@
     }
     button.secondary { background: white; color: var(--navy); border: 1px solid var(--line); }
     button.danger { background: var(--danger); }
-    button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
     .card { background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgba(16,42,67,.07); overflow: hidden; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
@@ -92,6 +92,21 @@
     .promotion-box p { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
     .promotion-box button { margin-top: auto; }
     .promotion-box.featured button { background: white; color: var(--navy); }
+    .pricing { margin-top: 40px; }
+    .pricing h2 { margin: 0 0 5px; }
+    .pricing-intro { margin: 0 0 18px; color: var(--muted); }
+    .pricing-card { padding: 22px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .pricing label { display: grid; gap: 7px; font-size: 13px; font-weight: 800; }
+    .pricing input, .pricing select {
+      width: 100%; border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 11px; font: inherit; background: white;
+    }
+    .estimate { margin-top: 20px; padding: 18px; border-radius: 10px; background: var(--cream); }
+    .estimate h3 { margin: 0 0 12px; color: var(--navy); }
+    .estimate-row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
+    .estimate-total { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 20px; font-weight: 800; color: var(--navy); }
+    .pricing-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
     dialog { border: 0; border-radius: 12px; padding: 0; width: min(520px, calc(100% - 32px)); box-shadow: 0 20px 60px rgba(16,42,67,.28); }
     dialog::backdrop { background: rgba(16,42,67,.48); }
     form { padding: 22px; }
@@ -111,7 +126,7 @@
       .toolbar { align-items: flex-start; }
       table { display: block; overflow-x: auto; }
       th, td { min-width: 130px; }
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid, .pricing-grid { grid-template-columns: 1fr; }
       .promotion-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -139,6 +154,40 @@
         </thead>
         <tbody id="serviceRows"></tbody>
       </table>
+    </section>
+
+    <section class="pricing" aria-labelledby="pricingTitle">
+      <h2 id="pricingTitle">Fleet Service Price Estimate</h2>
+      <p class="pricing-intro">Choose a service and vehicle type to estimate your fleet total.</p>
+      <div class="card pricing-card">
+        <div class="pricing-grid">
+          <label for="priceService">Service
+            <select id="priceService">
+              <option value="Exterior Wash">Exterior Wash</option>
+              <option value="Full Detail">Full Detail</option>
+              <option value="Metal Polishing">Metal Polishing</option>
+            </select>
+          </label>
+          <label for="priceVehicle">Vehicle type
+            <select id="priceVehicle">
+              <option value="car">Car</option>
+              <option value="suv">SUV / Pickup</option>
+              <option value="truck">Truck / Trailer</option>
+            </select>
+          </label>
+          <label for="priceQuantity">Number of vehicles
+            <input id="priceQuantity" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric" required>
+          </label>
+        </div>
+        <div class="estimate" aria-live="polite" aria-atomic="true">
+          <h3>Your estimate</h3>
+          <div class="estimate-row"><span>Price per vehicle</span><strong id="unitPrice">$20.00</strong></div>
+          <div class="estimate-row"><span>Subtotal</span><strong id="subtotal">$20.00</strong></div>
+          <div class="estimate-row"><span>Fleet discount</span><strong id="discount">-$0.00 (0%)</strong></div>
+          <div class="estimate-row estimate-total"><span>Estimated total</span><strong id="total">$20.00</strong></div>
+          <p class="pricing-note" id="pricingMessage">Estimate excludes taxes and any additional fees. Final pricing is confirmed when service is booked.</p>
+        </div>
+      </div>
     </section>
 
     <section class="promotions" aria-labelledby="promotionsTitle">
@@ -221,6 +270,51 @@
     const rows = document.querySelector("#serviceRows");
     let services = loadServices();
 
+    const pricing = {
+      "Exterior Wash": { car: 20, suv: 35, truck: 60 },
+      "Full Detail": { car: 120, suv: 160, truck: 220 },
+      "Metal Polishing": { car: null, suv: null, truck: 150 }
+    };
+    const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+    function updateEstimate() {
+      const serviceName = document.querySelector("#priceService").value;
+      const vehicleType = document.querySelector("#priceVehicle").value;
+      const quantityInput = document.querySelector("#priceQuantity");
+      const quantity = Number(quantityInput.value);
+      const price = pricing[serviceName]?.[vehicleType];
+      const message = document.querySelector("#pricingMessage");
+      const validQuantity = Number.isInteger(quantity) && quantity >= 1 && quantity <= 1000;
+
+      if (!validQuantity) {
+        quantityInput.setCustomValidity("Enter a whole number between 1 and 1,000.");
+        message.textContent = "Enter a whole number between 1 and 1,000 vehicles to see an estimate.";
+        ["unitPrice", "subtotal", "discount", "total"].forEach(id => {
+          document.querySelector(`#${id}`).textContent = id === "discount" ? "—" : "—";
+        });
+        return;
+      }
+      quantityInput.setCustomValidity("");
+      if (price == null) {
+        message.textContent = "Metal polishing estimates are currently available for trucks and trailers. Select that vehicle type to continue.";
+        document.querySelector("#unitPrice").textContent = "Not available";
+        document.querySelector("#subtotal").textContent = "—";
+        document.querySelector("#discount").textContent = "—";
+        document.querySelector("#total").textContent = "—";
+        return;
+      }
+
+      const subtotal = price * quantity;
+      const discountRate = quantity >= 10 ? 0.15 : quantity >= 5 ? 0.10 : 0;
+      const savings = subtotal * discountRate;
+      const total = subtotal - savings;
+      document.querySelector("#unitPrice").textContent = currency.format(price);
+      document.querySelector("#subtotal").textContent = currency.format(subtotal);
+      document.querySelector("#discount").textContent = `-${currency.format(savings)} (${discountRate * 100}%)`;
+      document.querySelector("#total").textContent = currency.format(total);
+      message.textContent = "Estimate excludes taxes and any additional fees. Final pricing is confirmed when service is booked.";
+    }
+
     function loadServices() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -284,6 +378,10 @@
       dialog.showModal();
     }
 
+    ["#priceService", "#priceVehicle", "#priceQuantity"].forEach(selector => {
+      document.querySelector(selector).addEventListener("input", updateEstimate);
+      document.querySelector(selector).addEventListener("change", updateEstimate);
+    });
     document.querySelector("#newButton").addEventListener("click", () => openCreate());
     document.querySelectorAll("[data-service-ad]").forEach(button => {
       button.addEventListener("click", () => openCreate(button.dataset.serviceAd));
@@ -317,6 +415,7 @@
       saveServices();
       dialog.close();
     });
+    updateEstimate();
     render();
   </script>
 </body>
